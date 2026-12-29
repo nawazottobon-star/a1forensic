@@ -30,7 +30,7 @@ export default function AboutPage() {
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
             About A1 Forensics
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl text-justify">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
             Headquartered in New Revenue Colony, Anantapur, AP 515001, A1
             Forensics Private Limited is an independent forensic laboratory
             led by specialists trained in digital forensics, questioned document
@@ -49,7 +49,7 @@ export default function AboutPage() {
             <h2 className="font-title text-title-lg text-text-primary">
               Adherence to the Bharatiya Sakshya Adhiniyam, 2023 (BSA 2023)
             </h2>
-            <p className="font-body text-body-sm text-text-secondary text-justify">
+            <p className="font-body text-body-sm text-text-secondary text-pretty">
               Every examination, chain-of-custody log, cryptographic hash
               schedule, and expert witness opinion issued by A1 Forensics
               Private Limited is structured for judicial admissibility under
@@ -110,7 +110,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <p className="font-body text-body-sm text-text-secondary text-justify">
+              <p className="font-body text-body-sm text-text-secondary text-pretty">
                 Leads write-blocked digital media acquisition, mobile/endpoint
                 extraction, electronic evidence certification, and advocate
                 cross-examination preparation.
@@ -167,7 +167,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <p className="font-body text-body-sm text-text-secondary text-justify">
+              <p className="font-body text-body-sm text-text-secondary text-pretty">
                 Directs signature and handwriting comparisons across Roman and
                 Devanagari scripts, non-destructive ink/document inspection, and
                 friction ridge minutiae analysis.

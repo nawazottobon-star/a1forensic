@@ -132,7 +132,7 @@ export function ContactClient({
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
             Contact &amp; Case Submission
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl text-justify">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
             Submit case details for an initial forensic feasibility review, or
             reach our Anantapur laboratory directly to schedule physical exhibit
             intake.

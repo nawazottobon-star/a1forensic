@@ -32,11 +32,11 @@ export default async function HomePage() {
         <ForensicBackdrop variant="hero" />
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
           <div className="lg:col-span-6 flex flex-col items-start gap-4 md:gap-lg">
-            <h1 className="font-display text-display-lg text-text-primary text-balance">
+            <h1 className="font-display text-[clamp(25px,6.8vw,32px)] leading-[1.18] md:text-display-lg text-text-primary text-balance">
               A1-FORENSICS: Independent forensic science for legal clarity.
             </h1>
 
-            <p className="font-body text-[14px] leading-[1.5] md:text-body-md text-text-secondary max-w-prose text-justify">
+            <p className="font-body text-[14px] leading-[1.5] md:text-body-md text-text-secondary max-w-prose text-pretty">
               A1 Forensics delivers scientific evidence examination and expert
               witness testimony for lawyers, insurance companies, law
               enforcement, and corporate legal teams.

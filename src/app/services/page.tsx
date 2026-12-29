@@ -36,7 +36,7 @@ export default async function ServicesPage() {
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
               Forensic Examination Services
             </h1>
-            <p className="font-body text-body-md text-text-secondary text-justify">
+            <p className="font-body text-body-md text-text-secondary text-pretty">
               Objective laboratory analysis, documented chain-of-custody, and
               court-ready expert opinions aligned with BSA 2023 and ISO/IEC
               27037.
@@ -129,7 +129,7 @@ export default async function ServicesPage() {
                       <h3 className="font-title text-title-lg text-text-primary">
                         {item.title}
                       </h3>
-                      <p className="font-body text-body-sm text-text-secondary text-justify">
+                      <p className="font-body text-body-sm text-text-secondary text-pretty">
                         {item.description}
                       </p>
                     </div>

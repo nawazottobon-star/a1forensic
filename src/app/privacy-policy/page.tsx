@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary">
             Privacy Policy
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl text-justify">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
             A1 Forensics Private Limited is committed to strict confidentiality,
             evidentiary integrity, and responsible handling of personal and
             case-related information.

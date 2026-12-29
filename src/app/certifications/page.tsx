@@ -26,7 +26,7 @@ export default async function CertificationsPage() {
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
             Company Certifications &amp; Standards
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl text-justify">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
             A1 Forensics operates under documented laboratory quality systems,
             chain-of-custody protocols, and statutory evidence standards so
             every technical report withstands judicial scrutiny across India.
@@ -61,7 +61,7 @@ export default async function CertificationsPage() {
                   <h2 className="font-headline text-headline-sm text-text-primary">
                     {cert.title}
                   </h2>
-                  <p className="font-body text-body-sm text-text-secondary text-justify">
+                  <p className="font-body text-body-sm text-text-secondary text-pretty">
                     {cert.description}
                   </p>
                 </div>
@@ -97,7 +97,7 @@ export default async function CertificationsPage() {
             <h2 className="font-headline text-headline-md text-text-primary text-balance">
               Need certified credential records for court filing?
             </h2>
-            <p className="font-body text-body-md text-text-secondary text-justify">
+            <p className="font-body text-body-md text-text-secondary text-pretty">
               Advocates, insurers, and institutional clients may request
               verified copies of laboratory accreditation records, examiner
               qualifications, and calibration logs alongside any case

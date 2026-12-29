@@ -87,7 +87,7 @@ export function BlogClient({
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
             Research &amp; Legal Briefings
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl text-justify">
             Practical guides on BSA 2023 evidence standards, questioned
             document examination, fingerprint verification, and digital chain of
             custody—hosted as read-only PDFs via Google Drive.
@@ -160,7 +160,7 @@ export function BlogClient({
                     <h2 className="font-title text-title-lg text-text-primary">
                       {post.title}
                     </h2>
-                    <p className="font-body text-body-sm text-text-secondary">
+                    <p className="font-body text-body-sm text-text-secondary text-justify">
                       {post.summary}
                     </p>
                   </div>

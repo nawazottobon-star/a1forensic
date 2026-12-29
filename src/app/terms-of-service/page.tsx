@@ -17,7 +17,7 @@ export default function TermsOfServicePage() {
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary">
             Terms of Service
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl text-justify">
             These Terms of Service govern your use of the A1 Forensics Private
             Limited website and preliminary case triage submissions.
           </p>

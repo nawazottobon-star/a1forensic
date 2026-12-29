@@ -45,9 +45,10 @@ export const DEFAULT_SERVICES: ServiceDiscipline[] = [
       },
       {
         id: "qde-physical",
-        title: "Non-Destructive Physical Inspection",
+        title: "Non-Destructive Physical Document Examination",
+        homeTitle: "Non-Destructive Physical Inspection",
         description:
-          "Optical and microscopic inspection for alterations, additions, chemical/mechanical erasures, obliterations, oblique-light indented impressions, UV/IR ink luminescence, and intersecting strokes.",
+          "Optical and microscopic inspection for alterations, additions, chemical/mechanical erasures, obliterations, indented impressions (via oblique lighting), UV/IR ink luminescence differences, and intersecting stroke sequences.",
         homeDescription:
           "Optical examination for alterations, erasures, oblique-light indented impressions, and UV/IR ink differences.",
       },
@@ -75,7 +76,7 @@ export const DEFAULT_SERVICES: ServiceDiscipline[] = [
         id: "fp-minutiae",
         title: "Friction Ridge & Minutiae Analysis",
         description:
-          "Level 1 (pattern), Level 2 (minutiae points and ridge counting), and Level 3 (pore and edgeoscopy) structural examination.",
+          "Level 1 (pattern), Level 2 (minutiae points/ridge counting), and Level 3 (pore/edgeoscopy) structural examination.",
         homeDescription:
           "Level 1 pattern, Level 2 minutiae and ridge counting, and Level 3 pore/edgeoscopy examination.",
       },
@@ -101,18 +102,19 @@ export const DEFAULT_SERVICES: ServiceDiscipline[] = [
     items: [
       {
         id: "df-imaging",
-        title: "Forensic Imaging & Storage Media",
+        title: "Forensic Imaging & Storage Media Analysis",
+        homeTitle: "Forensic Imaging & Storage Media",
         description:
-          "Write-blocked bit-stream acquisition (E01/RAW), SHA-256 hash verification, deleted data carving, and file-system metadata reconstruction compliant with ISO/IEC 27037 and Section 63 of BSA 2023.",
+          "Write-blocked bit-stream acquisition (E01/RAW), cryptographic hash verification (SHA-256), file carving/deleted data recovery, and file-system metadata reconstruction compliant with ISO/IEC 27037 and Section 63 of BSA 2023.",
         homeDescription:
           "Write-blocked E01/RAW acquisition, SHA-256 hash verification, and deleted file carving per ISO/IEC 27037.",
       },
       {
         id: "df-mobile",
-        title: "Mobile & Endpoint Extraction",
+        title: "Mobile & Endpoint Logical/File-System Extraction",
         homeTitle: "Mobile, Network & Malware Triage",
         description:
-          "Logical and file-system extraction of call logs, messaging databases, location artifacts, and device metadata under documented chain-of-custody protocols.",
+          "Extraction and parsing of call logs, messaging databases, location artifacts, and device metadata under documented chain-of-custody protocols.",
         homeDescription:
           "Endpoint call/message extraction, server and PCAP log timelines, and IOC malware analysis.",
       },
@@ -162,7 +164,7 @@ export const DEFAULT_SERVICES: ServiceDiscipline[] = [
         id: "legal-review",
         title: "Independent Forensic Report Review",
         description:
-          "Technical audit and rebuttal analysis of opposing or government laboratory reports across QDE, Fingerprints, biological, physical, engineering, and Digital Forensics.",
+          "Technical audit and rebuttal analysis of opposing or government laboratory reports across QDE, Fingerprints, biological evidence, physical and engineering forensics and Digital Forensics.",
         homeDescription:
           "Technical audit and rebuttal of opposing or government laboratory reports across forensic disciplines.",
       },

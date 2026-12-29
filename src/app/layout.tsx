@@ -7,9 +7,18 @@ import { LiveSync } from "@/components/LiveSync";
 import { getSiteSettings } from "@/lib/store";
 
 export const metadata: Metadata = {
-  title: "A1 Forensics — Qualified. Objective. Court-Ready.",
+  title:
+    "A1-FORENSICS — Forensic Lab Anantapur | Digital Forensics India",
   description:
-    "A1 Forensics delivers scientific evidence examination and expert witness testimony for lawyers, insurance companies, law enforcement, and corporate legal teams.",
+    "A1 Forensics Private Limited is an independent forensic lab in Anantapur, Andhra Pradesh delivering handwriting & signature examination, fingerprint analysis, digital forensics in India, and BSA 2023 expert witness testimony.",
+  keywords: [
+    "forensic lab Anantapur",
+    "handwriting expert Andhra Pradesh",
+    "digital forensics India",
+    "A1 Forensics Private Limited",
+    "questioned document examination",
+    "BSA 2023 expert witness",
+  ],
 };
 
 export default async function RootLayout({

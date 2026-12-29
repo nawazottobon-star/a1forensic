@@ -7,9 +7,17 @@ import { ForensicBackdrop } from "@/components/ForensicBackdrop";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Forensic Examination Services — A1 Forensics",
+  title:
+    "Forensic Services — Handwriting Expert Andhra Pradesh & Digital Forensics India | A1 Forensics",
   description:
-    "Objective laboratory analysis, documented chain-of-custody, and court-ready expert opinions aligned with BSA 2023 and ISO/IEC 27037.",
+    "Questioned Document Examination, Fingerprint Analysis, Digital Forensics in India, Insurance Claim Evidence Collection, and BSA 2023 Expert Witness services from our forensic lab in Anantapur.",
+  keywords: [
+    "handwriting expert Andhra Pradesh",
+    "digital forensics India",
+    "forensic lab Anantapur",
+    "questioned document examination",
+    "fingerprint analysis",
+  ],
 };
 
 export default async function ServicesPage() {
@@ -28,7 +36,7 @@ export default async function ServicesPage() {
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
               Forensic Examination Services
             </h1>
-            <p className="font-body text-body-md text-text-secondary text-pretty">
+            <p className="font-body text-body-md text-text-secondary text-justify">
               Objective laboratory analysis, documented chain-of-custody, and
               court-ready expert opinions aligned with BSA 2023 and ISO/IEC
               27037.
@@ -121,7 +129,7 @@ export default async function ServicesPage() {
                       <h3 className="font-title text-title-lg text-text-primary">
                         {item.title}
                       </h3>
-                      <p className="font-body text-body-sm text-text-secondary">
+                      <p className="font-body text-body-sm text-text-secondary text-justify">
                         {item.description}
                       </p>
                     </div>

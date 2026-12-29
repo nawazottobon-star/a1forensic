@@ -77,7 +77,7 @@ export function ContactClient({
         <div className="relative z-10 max-w-6xl mx-auto flex flex-col gap-md">
           {/* Desktop badge */}
           <span className="hidden lg:inline-flex items-center self-start rounded-full bg-surface text-text-primary border border-border px-3 py-1 font-label text-label-sm">
-            Confidential Intake • 48-Hour Triage
+            Confidential Intake • 48-Hour Case Review
           </span>
 
           {/* Mobile-only top bar: Timings + Map Location (left) & WhatsApp (right) */}
@@ -132,9 +132,9 @@ export function ContactClient({
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
             Contact &amp; Case Submission
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl text-justify">
             Submit case details for an initial forensic feasibility review, or
-            reach our Ananthapur laboratory directly to schedule physical exhibit
+            reach our Anantapur laboratory directly to schedule physical exhibit
             intake.
           </p>
         </div>
@@ -293,7 +293,7 @@ export function ContactClient({
           {/* Right Column (Desktop) / First on Mobile: Case Submission Form */}
           <div className="lg:col-span-7 order-1 lg:order-2 bg-surface border border-border rounded-xl p-5 sm:p-xl shadow-sm">
             <h2 className="font-headline text-headline-sm text-text-primary mb-md">
-              Submit a Case for Triage
+              Submit a Case for Evaluation
             </h2>
 
             <form
@@ -419,7 +419,7 @@ export function ContactClient({
                   disabled={submitting}
                   className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-lg py-3 font-label text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast disabled:opacity-60"
                 >
-                  {submitting ? "Submitting..." : "Submit case for triage"}
+                  {submitting ? "Submitting..." : "Submit case for evaluation"}
                 </button>
               </div>
             </form>
@@ -451,7 +451,7 @@ export function ContactClient({
                     Case inquiry logged
                   </span>
                   <span className="font-body text-body-sm text-text-secondary">
-                    Our Ananthapur intake team will respond with feasibility and
+                    Our Anantapur intake team will respond with feasibility and
                     fee details within 48 hours.
                   </span>
                 </div>

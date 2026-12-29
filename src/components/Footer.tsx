@@ -50,10 +50,10 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               Services
             </Link>
             <Link
-              href="/experts"
+              href="/about"
               className="font-body text-body-sm text-text-secondary hover:text-text-primary"
             >
-              Experts
+              About
             </Link>
             <Link
               href="/certifications"

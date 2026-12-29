@@ -1,9 +1,23 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getServices, getSiteSettings } from "@/lib/store";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ForensicBackdrop } from "@/components/ForensicBackdrop";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title:
+    "A1-FORENSICS — Forensic Lab Anantapur | Handwriting & Digital Forensics India",
+  description:
+    "A1-FORENSICS (A1 Forensics Private Limited, Anantapur) provides handwriting expert services in Andhra Pradesh, fingerprint identification, digital forensics in India, and BSA 2023 court testimony.",
+  keywords: [
+    "forensic lab Anantapur",
+    "handwriting expert Andhra Pradesh",
+    "digital forensics India",
+    "A1-FORENSICS",
+  ],
+};
 
 export default async function HomePage() {
   const [services, settings] = await Promise.all([
@@ -18,15 +32,11 @@ export default async function HomePage() {
         <ForensicBackdrop variant="hero" />
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
           <div className="lg:col-span-6 flex flex-col items-start gap-4 md:gap-lg">
-            <span className="inline-flex items-center gap-xs rounded-full bg-surface-container text-text-primary border border-border px-3 py-1 font-label text-label-sm">
-              Qualified • Objective • Court-Ready
-            </span>
-
             <h1 className="font-display text-display-lg text-text-primary text-balance">
-              Independent forensic science for legal clarity.
+              A1-FORENSICS: Independent forensic science for legal clarity.
             </h1>
 
-            <p className="font-body text-[14px] leading-[1.5] md:text-body-md text-text-secondary max-w-prose text-pretty">
+            <p className="font-body text-[14px] leading-[1.5] md:text-body-md text-text-secondary max-w-prose text-justify">
               A1 Forensics delivers scientific evidence examination and expert
               witness testimony for lawyers, insurance companies, law
               enforcement, and corporate legal teams.
@@ -76,7 +86,7 @@ export default async function HomePage() {
                   48 hrs
                 </span>
                 <span className="font-label text-[11px] md:text-label-sm text-text-secondary">
-                  Initial case triage
+                  Initial case review
                 </span>
               </div>
             </div>
@@ -97,11 +107,8 @@ export default async function HomePage() {
                   className="w-full h-56 md:h-[400px] object-cover rounded-lg"
                 />
               </picture>
-              <div className="px-sm sm:px-md py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-xs sm:gap-md">
-                <span className="font-label text-label-sm text-text-secondary">
-                  A1 Laboratory • {settings.location.replace(", India", "")}
-                </span>
-                <span className="inline-flex items-center self-start sm:self-auto gap-xs rounded-full bg-surface-container text-text-primary px-3 py-1 font-label text-label-sm shrink-0">
+              <div className="px-sm sm:px-md py-sm flex items-center justify-end">
+                <span className="inline-flex items-center gap-xs rounded-full bg-surface-container text-text-primary px-3 py-1 font-label text-label-sm shrink-0">
                   <span>ISO 17025 Aligned</span>
                 </span>
               </div>
@@ -121,16 +128,16 @@ export default async function HomePage() {
               <h2 className="font-headline text-headline-lg text-text-primary">
                 Forensic disciplines
               </h2>
-              <p className="font-body text-body-md text-text-secondary max-w-prose">
+              <p className="font-body text-body-md text-text-secondary md:whitespace-nowrap">
                 Five specialized examination practices supporting civil,
                 commercial, criminal, and insurance proceedings.
               </p>
             </div>
             <Link
-              href="/contact"
-              className="font-label text-body-sm font-medium text-text-primary hover:underline inline-flex items-center gap-xs"
+              href="/services"
+              className="font-label text-body-sm font-medium text-text-primary hover:underline inline-flex items-center gap-xs shrink-0"
             >
-              <span>Request fee schedule</span>
+              <span>View all forensic services</span>
               <span
                 className="material-symbols-outlined text-body-md"
                 aria-hidden="true"
@@ -318,7 +325,7 @@ export default async function HomePage() {
               Need an objective forensic opinion?
             </h2>
             <p className="font-body text-body-md text-border">
-              Share your case summary confidentially with our Ananthapur
+              Share your case summary confidentially with our Anantapur
               laboratory for a feasibility check and turnaround estimate.
             </p>
           </div>

@@ -5,9 +5,16 @@ import { getServices, getSiteSettings } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Contact & Case Submission — A1 Forensics",
+  title:
+    "Contact & Case Submission — Forensic Lab Anantapur | A1 Forensics",
   description:
-    "Submit case details for an initial forensic feasibility review, or reach our Ananthapur laboratory directly to schedule physical exhibit intake.",
+    "Submit case details for a 48-hour forensic feasibility review, or reach A1 Forensics Private Limited at New Revenue Colony, Anantapur, AP 515001.",
+  keywords: [
+    "forensic lab Anantapur",
+    "handwriting expert Andhra Pradesh",
+    "digital forensics India",
+    "A1 Forensics contact",
+  ],
 };
 
 export default async function ContactPage({

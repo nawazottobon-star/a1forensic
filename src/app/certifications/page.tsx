@@ -79,10 +79,11 @@ export default function CertificationsPage() {
       {/* Certifications Grid */}
       <section className="py-16 px-xl">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
-          {CERTIFICATIONS.map((cert) => (
+          {CERTIFICATIONS.map((cert, idx) => (
             <article
               key={cert.title}
-              className="h-full bg-surface border border-border rounded-xl p-xl shadow-sm flex flex-col justify-between gap-lg"
+              style={{ "--stack-index": idx } as React.CSSProperties}
+              className="mobile-stack-card h-full bg-surface border border-border rounded-xl p-xl shadow-sm flex flex-col justify-between gap-lg"
             >
               <div className="flex flex-col gap-md">
                 <div className="flex items-center justify-between gap-md">

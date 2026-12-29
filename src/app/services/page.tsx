@@ -35,12 +35,12 @@ export default async function ServicesPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-sm">
+          <div className="flex overflow-x-auto pb-1 md:pb-0 md:flex-wrap gap-sm">
             {services.map((discipline) => (
               <a
                 key={discipline.id}
                 href={`#${discipline.slug}`}
-                className="rounded-full bg-surface border border-border px-md py-2 font-label text-label-sm text-text-primary hover:border-primary transition-colors duration-fast"
+                className="shrink-0 rounded-full bg-surface border border-border px-md py-2 font-label text-label-sm text-text-primary hover:border-primary transition-colors duration-fast"
               >
                 {discipline.pillLabel}
               </a>
@@ -115,7 +115,8 @@ export default async function ServicesPage() {
                   return (
                     <div
                       key={item.id}
-                      className={`${colSpanClass} h-full bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm`}
+                      style={{ "--stack-index": itemIdx } as React.CSSProperties}
+                      className={`mobile-stack-card ${colSpanClass} h-full bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm`}
                     >
                       <h3 className="font-title text-title-lg text-text-primary">
                         {item.title}

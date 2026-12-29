@@ -3,7 +3,7 @@ import type { SiteSettings } from "@/lib/types";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   return (
-    <footer className="bg-surface-dim border-t border-border py-xl px-xl">
+    <footer className="bg-surface-dim border-t border-border py-xl pb-24 md:pb-xl px-xl">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-xl">
         <div className="flex flex-col gap-sm max-w-sm">
           <span className="font-title text-title-lg text-text-primary">

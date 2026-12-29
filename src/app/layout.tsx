@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { MobileBottomCta } from "@/components/MobileBottomCta";
 import { getSiteSettings } from "@/lib/store";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default async function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer settings={settings} />
+        <MobileBottomCta />
       </body>
     </html>
   );

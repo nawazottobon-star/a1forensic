@@ -84,12 +84,19 @@ export default async function HomePage() {
 
           <div className="lg:col-span-6">
             <div className="bg-surface border border-border rounded-xl p-sm shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/image_1.png"
-                alt="A1 Forensics examination workspace with precision microscope and case documentation"
-                className="w-full h-[400px] object-cover rounded-lg"
-              />
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet="/images/image_1-mobile.webp"
+                  type="image/webp"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/image_1.png"
+                  alt="A1 Forensics examination workspace with precision microscope and case documentation"
+                  className="w-full h-56 md:h-[400px] object-cover rounded-lg"
+                />
+              </picture>
               <div className="px-md py-sm flex items-center justify-between gap-md">
                 <span className="font-label text-label-sm text-text-secondary">
                   A1 Laboratory • {settings.location.replace(", India", "")}
@@ -145,7 +152,8 @@ export default async function HomePage() {
               return (
                 <div
                   key={discipline.id}
-                  className={`${
+                  style={{ "--stack-index": index } as React.CSSProperties}
+                  className={`mobile-stack-card ${
                     isWide ? "md:col-span-2 " : ""
                   }h-full bg-surface border border-border rounded-xl p-lg shadow-sm flex flex-col justify-between gap-lg`}
                 >
@@ -207,18 +215,25 @@ export default async function HomePage() {
       <section id="standards" className="relative overflow-hidden py-16 px-xl">
         <ForensicBackdrop variant="nodes" />
         <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="bg-surface border border-border rounded-xl p-sm shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/image_2.png"
-                alt="Forensic document examination workstation with stereo microscope, illuminated light table, and evidence scale ruler"
-                className="w-full h-[380px] object-cover rounded-lg"
-              />
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet="/images/image_2-mobile.webp"
+                  type="image/webp"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/image_2.png"
+                  alt="Forensic document examination workstation with stereo microscope, illuminated light table, and evidence scale ruler"
+                  className="w-full h-56 md:h-[380px] object-cover rounded-lg"
+                />
+              </picture>
             </div>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-lg">
+          <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-lg">
             <div className="flex flex-col gap-sm">
               <h2 className="font-headline text-headline-lg text-text-primary">
                 Built for judicial scrutiny

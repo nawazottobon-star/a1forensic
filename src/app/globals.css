@@ -294,6 +294,62 @@
   animation: forensic-node-dash 6s linear infinite;
 }
 
+/* Mobile-only (< 768px) responsive scaling, parallax card stacking & speed optimizations */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .px-xl {
+    padding-inline: clamp(16px, 4.5vw, 24px);
+  }
+
+  .py-16 {
+    padding-block: clamp(36px, 9vw, 48px);
+  }
+
+  .text-display-lg {
+    font-size: clamp(30px, 8.2vw, 38px);
+    line-height: 1.18;
+  }
+
+  .text-display-lg-mobile {
+    font-size: clamp(30px, 8.2vw, 38px);
+    line-height: 1.18;
+  }
+
+  .text-headline-lg {
+    font-size: clamp(24px, 6.5vw, 28px);
+  }
+
+  .text-headline-md {
+    font-size: clamp(21px, 5.5vw, 24px);
+  }
+
+  .mobile-stack-card {
+    position: sticky;
+    top: calc(74px + var(--stack-index, 0) * 10px);
+    z-index: calc(10 + var(--stack-index, 0));
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.06);
+    transition: transform 200ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-forensic-scan-y,
+  .animate-forensic-reticle,
+  .animate-forensic-dash,
+  .animate-qde-stroke,
+  .animate-qde-pen,
+  .animate-fp-scan,
+  .animate-df-node,
+  .animate-legal-gavel,
+  .animate-ins-seal {
+    animation: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

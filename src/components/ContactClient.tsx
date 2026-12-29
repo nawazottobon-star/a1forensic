@@ -205,16 +205,35 @@ export function ContactClient({
               </div>
             </div>
 
-            <div className="bg-surface border border-border rounded-xl p-sm shadow-sm overflow-hidden">
+            <div className="relative bg-surface border border-border rounded-xl p-sm shadow-sm overflow-hidden">
               <iframe
                 title="A1 Forensics Laboratory Location — New Revenue Colony, Anantapur, AP 515001"
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(
                   settings.location
                 )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-                className="w-full h-56 rounded-lg border-0 grayscale"
+                className="w-full aspect-square md:aspect-auto md:h-56 rounded-lg border-0 grayscale pointer-events-none md:pointer-events-auto"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(
+                  settings.location
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open A1 Forensics location in Google Maps"
+                className="md:hidden absolute inset-0 z-10 flex items-end justify-end p-4"
+              >
+                <span className="inline-flex items-center gap-xs rounded-full bg-primary text-on-primary px-md py-2 font-label text-label-sm shadow-sm">
+                  <span
+                    className="material-symbols-outlined text-body-sm"
+                    aria-hidden="true"
+                  >
+                    open_in_new
+                  </span>
+                  <span>Open in Maps</span>
+                </span>
+              </a>
             </div>
           </div>
 

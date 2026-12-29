@@ -18,14 +18,14 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-surface border-b border-border">
-      <div className="max-w-6xl mx-auto px-xl h-24 flex items-center justify-between gap-lg">
+    <header className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md md:bg-surface md:backdrop-blur-none border-b border-border">
+      <div className="max-w-6xl mx-auto px-xl h-16 md:h-24 flex items-center justify-between gap-lg">
         <Link href="/" className="flex items-center shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/logo.png"
             alt="A1-Forensics — In Aid of Law"
-            className="h-20 w-auto object-contain mix-blend-multiply brightness-110 contrast-125"
+            className="h-12 md:h-20 w-auto object-contain mix-blend-multiply brightness-110 contrast-125"
           />
         </Link>
 
@@ -59,7 +59,7 @@ export function Header() {
         <div className="flex items-center gap-md">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover text-on-primary px-lg py-2.5 font-label text-body-sm font-medium transition-opacity duration-fast hover:opacity-90"
+            className="hidden md:inline-flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover text-on-primary px-lg py-2.5 font-label text-body-sm font-medium transition-opacity duration-fast hover:opacity-90"
           >
             <span>Submit a case</span>
           </Link>
@@ -67,7 +67,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border text-text-primary"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-border bg-surface/70 text-text-primary"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -81,7 +81,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="md:hidden border-t border-border bg-surface px-xl py-md flex flex-col gap-sm"
+          className="md:hidden border-t border-border bg-surface/95 backdrop-blur-md px-xl py-md flex flex-col gap-sm"
         >
           {NAV_LINKS.map((link) => {
             const isActive =

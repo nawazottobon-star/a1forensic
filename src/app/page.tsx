@@ -1,69 +1,322 @@
-import Image from "next/image";
+import Link from "next/link";
+import { getServices, getSiteSettings } from "@/lib/store";
+import { ServiceIcon } from "@/components/ServiceIcon";
+import { ForensicBackdrop } from "@/components/ForensicBackdrop";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [services, settings] = await Promise.all([
+    getServices(),
+    getSiteSettings(),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden py-16 px-xl">
+        <ForensicBackdrop variant="hero" />
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div className="lg:col-span-6 flex flex-col items-start gap-lg">
+            <span className="inline-flex items-center gap-xs rounded-full bg-surface-container text-text-primary border border-border px-3 py-1 font-label text-label-sm">
+              Qualified • Objective • Court-Ready
+            </span>
+
+            <h1 className="font-display text-display-lg text-text-primary text-balance">
+              Independent forensic science for legal clarity.
+            </h1>
+
+            <p className="font-body text-body-md text-text-secondary max-w-prose text-pretty">
+              A1 Forensics delivers scientific evidence examination and expert
+              witness testimony for lawyers, insurance companies, law
+              enforcement, and corporate legal teams.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-md">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-lg py-3 font-label text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast"
+              >
+                <span
+                  className="material-symbols-outlined text-title-lg"
+                  aria-hidden="true"
+                >
+                  upload_file
+                </span>
+                <span>Submit a case</span>
+              </Link>
+
+              <a
+                href="#services"
+                className="inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-3 font-label text-body-sm font-medium hover:bg-surface-dim transition-colors duration-fast"
+              >
+                <span>Explore services</span>
+              </a>
+            </div>
+
+            <div className="w-full pt-lg border-t border-border grid grid-cols-3 gap-md">
+              <div className="flex flex-col gap-xs">
+                <span className="font-headline text-headline-md text-text-primary tabular-nums">
+                  {services.length}
+                </span>
+                <span className="font-label text-label-sm text-text-secondary">
+                  Core disciplines
+                </span>
+              </div>
+              <div className="flex flex-col gap-xs">
+                <span className="font-headline text-headline-md text-text-primary tabular-nums">
+                  BSA 2023
+                </span>
+                <span className="font-label text-label-sm text-text-secondary">
+                  Sec. 39 &amp; 63 compliant
+                </span>
+              </div>
+              <div className="flex flex-col gap-xs">
+                <span className="font-headline text-headline-md text-text-primary tabular-nums">
+                  48 hrs
+                </span>
+                <span className="font-label text-label-sm text-text-secondary">
+                  Initial case triage
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="bg-surface border border-border rounded-xl p-sm shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/image_1.png"
+                alt="A1 Forensics examination workspace with precision microscope and case documentation"
+                className="w-full h-[400px] object-cover rounded-lg"
+              />
+              <div className="px-md py-sm flex items-center justify-between gap-md">
+                <span className="font-label text-label-sm text-text-secondary">
+                  A1 Laboratory • {settings.location.replace(", India", "")}
+                </span>
+                <span className="inline-flex items-center gap-xs rounded-full bg-surface-container text-text-primary px-3 py-1 font-label text-label-sm">
+                  <span>ISO 17025 Aligned</span>
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Core Services Section */}
+      <section
+        id="services"
+        className="py-16 px-xl bg-surface-dim border-y border-border"
+      >
+        <div className="max-w-6xl mx-auto flex flex-col gap-xl">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div className="flex flex-col gap-sm">
+              <h2 className="font-headline text-headline-lg text-text-primary">
+                Forensic disciplines
+              </h2>
+              <p className="font-body text-body-md text-text-secondary max-w-prose">
+                Five specialized examination practices supporting civil,
+                commercial, criminal, and insurance proceedings.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="font-label text-body-sm font-medium text-text-primary hover:underline inline-flex items-center gap-xs"
+            >
+              <span>Request fee schedule</span>
+              <span
+                className="material-symbols-outlined text-body-md"
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+            {services.map((discipline, index) => {
+              const isWide =
+                index === 4 ||
+                (services.length % 2 === 1 && index === services.length - 1);
+              const previewItems = discipline.items
+                .filter((item) => item.homeDescription || index < 5)
+                .slice(0, 3);
+
+              return (
+                <div
+                  key={discipline.id}
+                  className={`${
+                    isWide ? "md:col-span-2 " : ""
+                  }h-full bg-surface border border-border rounded-xl p-lg shadow-sm flex flex-col justify-between gap-lg`}
+                >
+                  <div className="flex flex-col gap-md">
+                    <div className="flex items-center gap-md">
+                      <span className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface-container text-text-primary shrink-0">
+                        <ServiceIcon
+                          icon={discipline.icon}
+                          className="w-6 h-6 text-text-primary"
+                        />
+                      </span>
+                      <h3 className="font-title text-title-lg text-text-primary">
+                        {discipline.homeTitle || discipline.title}
+                      </h3>
+                    </div>
+
+                    <ul
+                      className={
+                        isWide
+                          ? "grid grid-cols-1 md:grid-cols-3 gap-md pt-sm border-t border-border-subtle"
+                          : "flex flex-col gap-sm pt-sm border-t border-border-subtle"
+                      }
+                    >
+                      {previewItems.map((item) => (
+                        <li key={item.id} className="flex flex-col gap-xs">
+                          <span className="font-label text-body-sm font-medium text-text-primary">
+                            {item.homeTitle || item.title}
+                          </span>
+                          <span className="font-body text-body-sm text-text-secondary">
+                            {item.homeDescription || item.description}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={`/contact?discipline=${encodeURIComponent(
+                      discipline.title
+                    )}`}
+                    className="font-label text-label-sm text-text-primary hover:underline inline-flex items-center gap-xs"
+                  >
+                    <span>{discipline.ctaLabel}</span>
+                    <span
+                      className="material-symbols-outlined text-body-sm"
+                      aria-hidden="true"
+                    >
+                      arrow_forward
+                    </span>
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Standards & Methodology Section */}
+      <section id="standards" className="relative overflow-hidden py-16 px-xl">
+        <ForensicBackdrop variant="nodes" />
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div className="lg:col-span-6">
+            <div className="bg-surface border border-border rounded-xl p-sm shadow-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/image_2.png"
+                alt="Forensic document examination workstation with stereo microscope, illuminated light table, and evidence scale ruler"
+                className="w-full h-[380px] object-cover rounded-lg"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 flex flex-col gap-lg">
+            <div className="flex flex-col gap-sm">
+              <h2 className="font-headline text-headline-lg text-text-primary">
+                Built for judicial scrutiny
+              </h2>
+              <p className="font-body text-body-md text-text-secondary max-w-prose">
+                Every examination follows documented laboratory procedures so
+                your evidence remains defensible from intake to testimony.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-lg">
+              <div className="flex items-start gap-md">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-text-primary shrink-0">
+                  <span
+                    className="material-symbols-outlined text-title-lg"
+                    aria-hidden="true"
+                  >
+                    fact_check
+                  </span>
+                </span>
+                <div className="flex flex-col gap-xs">
+                  <h3 className="font-title text-title-lg text-text-primary">
+                    Strict Chain of Custody
+                  </h3>
+                  <p className="font-body text-body-sm text-text-secondary">
+                    Tamper-evident sealing, timestamped intake logs, and
+                    restricted laboratory access for every exhibit.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-md">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-text-primary shrink-0">
+                  <span
+                    className="material-symbols-outlined text-title-lg"
+                    aria-hidden="true"
+                  >
+                    task_alt
+                  </span>
+                </span>
+                <div className="flex flex-col gap-xs">
+                  <h3 className="font-title text-title-lg text-text-primary">
+                    Dual-Examiner Peer Review
+                  </h3>
+                  <p className="font-body text-body-sm text-text-secondary">
+                    Findings are independently verified by a second senior
+                    specialist prior to issuing any court report.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-md">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-text-primary shrink-0">
+                  <span
+                    className="material-symbols-outlined text-title-lg"
+                    aria-hidden="true"
+                  >
+                    description
+                  </span>
+                </span>
+                <div className="flex flex-col gap-xs">
+                  <h3 className="font-title text-title-lg text-text-primary">
+                    Clear, Objective Reporting
+                  </h3>
+                  <p className="font-body text-body-sm text-text-secondary">
+                    Structured visual exhibits and plain-language conclusions
+                    formatted for courts and arbitration panels.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Direct Consultation CTA */}
+      <section id="contact" className="pb-16 px-xl">
+        <div className="relative overflow-hidden max-w-6xl mx-auto bg-primary text-on-primary rounded-xl p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+          <ForensicBackdrop variant="nodes" dark />
+          <div className="relative z-10 flex flex-col gap-sm max-w-xl">
+            <h2 className="font-headline text-headline-md text-on-primary">
+              Need an objective forensic opinion?
+            </h2>
+            <p className="font-body text-body-md text-border">
+              Share your case summary confidentially with our Ananthapur
+              laboratory for a feasibility check and turnaround estimate.
+            </p>
+          </div>
+          <div className="relative z-10 flex flex-wrap items-center gap-md shrink-0">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-full bg-surface text-text-primary px-lg py-3 font-label text-body-sm font-medium hover:bg-surface-container transition-colors duration-fast"
+            >
+              <span>Submit a case</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

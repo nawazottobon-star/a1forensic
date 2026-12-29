@@ -83,7 +83,7 @@ export default function CertificationsPage() {
             <article
               key={cert.title}
               style={{ "--stack-index": idx } as React.CSSProperties}
-              className="mobile-stack-card h-full bg-surface border border-border rounded-xl p-xl shadow-sm flex flex-col justify-between gap-lg"
+              className="mobile-stack-card h-full bg-surface border border-border rounded-xl p-lg md:p-xl shadow-sm flex flex-col justify-between gap-lg"
             >
               <div className="flex flex-col gap-md">
                 <div className="flex items-center justify-between gap-md">

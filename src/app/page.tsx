@@ -32,10 +32,10 @@ export default async function HomePage() {
               enforcement, and corporate legal teams.
             </p>
 
-            <div className="flex flex-wrap items-center gap-md">
+            <div className="w-full flex flex-wrap items-center gap-sm sm:gap-md">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-lg py-3 font-label text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast"
+                className="flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-lg py-3 font-label text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast"
               >
                 <span
                   className="material-symbols-outlined text-title-lg"
@@ -48,15 +48,15 @@ export default async function HomePage() {
 
               <a
                 href="#services"
-                className="inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-3 font-label text-body-sm font-medium hover:bg-surface-dim transition-colors duration-fast"
+                className="flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-3 font-label text-body-sm font-medium hover:bg-surface-dim transition-colors duration-fast"
               >
                 <span>Explore services</span>
               </a>
             </div>
 
-            <div className="w-full pt-lg border-t border-border grid grid-cols-3 gap-md">
+            <div className="w-full pt-lg border-t border-border grid grid-cols-3 gap-sm md:gap-md">
               <div className="flex flex-col gap-xs">
-                <span className="font-headline text-headline-md text-text-primary tabular-nums">
+                <span className="font-headline text-xl md:text-headline-md text-text-primary tabular-nums">
                   {services.length}
                 </span>
                 <span className="font-label text-label-sm text-text-secondary">
@@ -64,7 +64,7 @@ export default async function HomePage() {
                 </span>
               </div>
               <div className="flex flex-col gap-xs">
-                <span className="font-headline text-headline-md text-text-primary tabular-nums">
+                <span className="font-headline text-xl md:text-headline-md text-text-primary tabular-nums">
                   BSA 2023
                 </span>
                 <span className="font-label text-label-sm text-text-secondary">
@@ -72,7 +72,7 @@ export default async function HomePage() {
                 </span>
               </div>
               <div className="flex flex-col gap-xs">
-                <span className="font-headline text-headline-md text-text-primary tabular-nums">
+                <span className="font-headline text-xl md:text-headline-md text-text-primary tabular-nums">
                   48 hrs
                 </span>
                 <span className="font-label text-label-sm text-text-secondary">
@@ -97,11 +97,11 @@ export default async function HomePage() {
                   className="w-full h-56 md:h-[400px] object-cover rounded-lg"
                 />
               </picture>
-              <div className="px-md py-sm flex items-center justify-between gap-md">
+              <div className="px-sm sm:px-md py-sm flex flex-col sm:flex-row sm:items-center justify-between gap-xs sm:gap-md">
                 <span className="font-label text-label-sm text-text-secondary">
                   A1 Laboratory • {settings.location.replace(", India", "")}
                 </span>
-                <span className="inline-flex items-center gap-xs rounded-full bg-surface-container text-text-primary px-3 py-1 font-label text-label-sm">
+                <span className="inline-flex items-center self-start sm:self-auto gap-xs rounded-full bg-surface-container text-text-primary px-3 py-1 font-label text-label-sm shrink-0">
                   <span>ISO 17025 Aligned</span>
                 </span>
               </div>
@@ -311,7 +311,7 @@ export default async function HomePage() {
 
       {/* Direct Consultation CTA */}
       <section id="contact" className="pb-16 px-xl">
-        <div className="relative overflow-hidden max-w-6xl mx-auto bg-primary text-on-primary rounded-xl p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <div className="relative overflow-hidden max-w-6xl mx-auto bg-primary text-on-primary rounded-xl p-lg md:p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
           <ForensicBackdrop variant="nodes" dark />
           <div className="relative z-10 flex flex-col gap-sm max-w-xl">
             <h2 className="font-headline text-headline-md text-on-primary">
@@ -322,10 +322,10 @@ export default async function HomePage() {
               laboratory for a feasibility check and turnaround estimate.
             </p>
           </div>
-          <div className="relative z-10 flex flex-wrap items-center gap-md shrink-0">
+          <div className="relative z-10 w-full md:w-auto flex flex-wrap items-center gap-md shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-surface text-text-primary px-lg py-3 font-label text-body-sm font-medium hover:bg-surface-container transition-colors duration-fast"
+              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-surface text-text-primary px-lg py-3 font-label text-body-sm font-medium hover:bg-surface-container transition-colors duration-fast"
             >
               <span>Submit a case</span>
             </Link>

@@ -33,7 +33,7 @@ export default function ExpertsPage() {
       <section className="py-16 px-xl">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
           {/* Expert 1: Abhishek Reddy */}
-          <article className="h-full bg-surface border border-border rounded-xl p-xl shadow-sm flex flex-col justify-between gap-lg">
+          <article className="h-full bg-surface border border-border rounded-xl p-lg md:p-xl shadow-sm flex flex-col justify-between gap-lg">
             <div className="flex flex-col gap-lg">
               <div className="flex items-center gap-lg">
                 <div className="flex flex-col gap-xs">
@@ -83,14 +83,14 @@ export default function ExpertsPage() {
 
             <Link
               href="/contact?discipline=Digital%20Forensics"
-              className="inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-2.5 font-label text-label-sm hover:border-primary transition-colors duration-fast self-start"
+              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-2.5 font-label text-label-sm hover:border-primary transition-colors duration-fast self-start"
             >
               Consult with Abhishek Reddy
             </Link>
           </article>
 
           {/* Expert 2: Rahul */}
-          <article className="h-full bg-surface border border-border rounded-xl p-xl shadow-sm flex flex-col justify-between gap-lg">
+          <article className="h-full bg-surface border border-border rounded-xl p-lg md:p-xl shadow-sm flex flex-col justify-between gap-lg">
             <div className="flex flex-col gap-lg">
               <div className="flex items-center gap-lg">
                 <div className="flex flex-col gap-xs">
@@ -140,7 +140,7 @@ export default function ExpertsPage() {
 
             <Link
               href="/contact?discipline=Questioned%20Document%20Examination%20(QDE)"
-              className="inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-2.5 font-label text-label-sm hover:border-primary transition-colors duration-fast self-start"
+              className="w-full md:w-auto inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-2.5 font-label text-label-sm hover:border-primary transition-colors duration-fast self-start"
             >
               Consult with Rahul
             </Link>

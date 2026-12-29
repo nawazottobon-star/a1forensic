@@ -92,7 +92,7 @@ export default async function ServicesPage() {
                   href={`/contact?discipline=${encodeURIComponent(
                     discipline.title
                   )}`}
-                  className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-lg py-2.5 font-label text-label-sm hover:opacity-90 transition-opacity duration-fast self-start md:self-auto"
+                  className="w-full md:w-auto whitespace-nowrap inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-lg py-2.5 font-label text-label-sm hover:opacity-90 transition-opacity duration-fast self-start md:self-auto"
                 >
                   {discipline.ctaLabel}
                 </Link>

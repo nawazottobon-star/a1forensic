@@ -75,9 +75,60 @@ export function ContactClient({
       <section className="relative overflow-hidden py-16 px-xl bg-surface-dim border-b border-border">
         <ForensicBackdrop variant="grid" />
         <div className="relative z-10 max-w-6xl mx-auto flex flex-col gap-md">
-          <span className="inline-flex items-center self-start rounded-full bg-surface text-text-primary border border-border px-3 py-1 font-label text-label-sm">
+          {/* Desktop badge */}
+          <span className="hidden lg:inline-flex items-center self-start rounded-full bg-surface text-text-primary border border-border px-3 py-1 font-label text-label-sm">
             Confidential Intake • 48-Hour Triage
           </span>
+
+          {/* Mobile-only top bar: Timings + Map Location (left) & WhatsApp (right) */}
+          <div className="lg:hidden flex flex-wrap items-center justify-between gap-2 w-full">
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 font-label text-[11px] font-medium text-text-primary bg-surface border border-border rounded-full px-2.5 py-1 whitespace-nowrap">
+                <span
+                  className="material-symbols-outlined text-body-sm text-text-primary"
+                  aria-hidden="true"
+                >
+                  schedule
+                </span>
+                <span>{settings.shortHours}</span>
+              </span>
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(
+                  settings.location
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Laboratory Location in Google Maps"
+                className="inline-flex items-center gap-1 rounded-full bg-surface border border-border text-text-primary px-2.5 py-1 font-label text-[11px] font-medium whitespace-nowrap"
+              >
+                <span
+                  className="material-symbols-outlined text-body-sm"
+                  aria-hidden="true"
+                >
+                  location_on
+                </span>
+                <span>Location</span>
+              </a>
+            </div>
+
+            <a
+              href={`https://wa.me/916302334735?text=${encodeURIComponent(
+                "Hello A1 Forensics, I am reaching out from your official website regarding a forensic examination and case inquiry."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-3 py-1 font-label text-[11px] font-medium whitespace-nowrap shrink-0"
+            >
+              <span
+                className="material-symbols-outlined text-body-sm"
+                aria-hidden="true"
+              >
+                chat
+              </span>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
             Contact &amp; Case Submission
           </h1>
@@ -92,8 +143,8 @@ export function ContactClient({
       {/* Contact & Intake Form */}
       <section className="py-16 px-xl">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
-          {/* Left Column: Lab Info & Intake Steps */}
-          <div className="lg:col-span-5 flex flex-col gap-lg">
+          {/* Left Column (Desktop) / Second on Mobile: Lab Info & Intake Steps */}
+          <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col gap-lg">
             <div className="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
               <h2 className="font-title text-title-lg text-text-primary">
                 Laboratory Details
@@ -205,40 +256,42 @@ export function ContactClient({
               </div>
             </div>
 
-            <div className="relative bg-surface border border-border rounded-xl p-sm shadow-sm overflow-hidden">
-              <iframe
-                title="A1 Forensics Laboratory Location — New Revenue Colony, Anantapur, AP 515001"
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                  settings.location
-                )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-                className="w-full aspect-square md:aspect-auto md:h-56 rounded-lg border-0 grayscale pointer-events-none md:pointer-events-auto"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <a
-                href={`https://maps.google.com/?q=${encodeURIComponent(
-                  settings.location
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open A1 Forensics location in Google Maps"
-                className="md:hidden absolute inset-0 z-10 flex items-end justify-end p-4"
-              >
-                <span className="inline-flex items-center gap-xs rounded-full bg-primary text-on-primary px-md py-2 font-label text-label-sm shadow-sm">
-                  <span
-                    className="material-symbols-outlined text-body-sm"
-                    aria-hidden="true"
-                  >
-                    open_in_new
+            <div className="bg-surface border border-border rounded-xl p-sm shadow-sm">
+              <div className="relative w-full aspect-square md:aspect-auto md:h-56 rounded-lg overflow-hidden">
+                <iframe
+                  title="A1 Forensics Laboratory Location — New Revenue Colony, Anantapur, AP 515001"
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                    settings.location
+                  )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                  className="absolute inset-0 w-full h-full border-0 grayscale pointer-events-none md:pointer-events-auto"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <a
+                  href={`https://maps.google.com/?q=${encodeURIComponent(
+                    settings.location
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open A1 Forensics location in Google Maps"
+                  className="md:hidden absolute inset-0 z-10 flex items-end justify-end p-3"
+                >
+                  <span className="inline-flex items-center gap-xs rounded-full bg-primary text-on-primary px-md py-2 font-label text-label-sm shadow-sm">
+                    <span
+                      className="material-symbols-outlined text-body-sm"
+                      aria-hidden="true"
+                    >
+                      open_in_new
+                    </span>
+                    <span>Open in Maps</span>
                   </span>
-                  <span>Open in Maps</span>
-                </span>
-              </a>
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Case Submission Form */}
-          <div className="lg:col-span-7 bg-surface border border-border rounded-xl p-xl shadow-sm">
+          {/* Right Column (Desktop) / First on Mobile: Case Submission Form */}
+          <div className="lg:col-span-7 order-1 lg:order-2 bg-surface border border-border rounded-xl p-5 sm:p-xl shadow-sm">
             <h2 className="font-headline text-headline-sm text-text-primary mb-md">
               Submit a Case for Triage
             </h2>
@@ -357,14 +410,14 @@ export function ContactClient({
                 />
               </div>
 
-              <div className="sm:col-span-2 flex items-center justify-between gap-md pt-sm">
-                <span className="font-label text-label-sm text-text-secondary">
+              <div className="sm:col-span-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-sm sm:gap-md pt-sm">
+                <span className="font-label text-label-sm text-text-secondary text-center sm:text-left">
                   All submissions are handled confidentially.
                 </span>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-lg py-3 font-label text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast disabled:opacity-60"
+                  className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-lg py-3 font-label text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast disabled:opacity-60"
                 >
                   {submitting ? "Submitting..." : "Submit case for triage"}
                 </button>

@@ -32,7 +32,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-xl">
+        <div className="w-full md:w-auto grid grid-cols-2 gap-lg md:gap-xl">
           <div className="flex flex-col gap-sm">
             <span className="font-label text-label-sm font-medium text-text-primary">
               Navigation

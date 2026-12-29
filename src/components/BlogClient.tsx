@@ -83,7 +83,7 @@ export function BlogClient({
         <div className="max-w-6xl mx-auto flex flex-col gap-xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
             <div
-              className="flex flex-wrap items-center gap-sm"
+              className="flex overflow-x-auto pb-1 md:pb-0 md:flex-wrap items-center gap-sm"
               role="group"
               aria-label="Filter articles by discipline"
             >
@@ -96,8 +96,8 @@ export function BlogClient({
                     onClick={() => setActiveFilter(cat)}
                     className={
                       isActive
-                        ? "rounded-full bg-primary text-on-primary px-md py-1.5 font-label text-label-sm"
-                        : "rounded-full bg-surface-container text-text-primary border border-border px-md py-1.5 font-label text-label-sm hover:border-primary"
+                        ? "shrink-0 rounded-full bg-primary text-on-primary px-md py-1.5 font-label text-label-sm"
+                        : "shrink-0 rounded-full bg-surface-container text-text-primary border border-border px-md py-1.5 font-label text-label-sm hover:border-primary"
                     }
                   >
                     {cat}
@@ -269,7 +269,7 @@ export function BlogClient({
                       activePost.driveId
                     )}/preview`}
                     title="Read-only Google Drive PDF viewer"
-                    className="w-full h-[640px] border-0"
+                    className="w-full h-[65dvh] md:h-[640px] border-0"
                     loading="lazy"
                     allow="autoplay"
                   />

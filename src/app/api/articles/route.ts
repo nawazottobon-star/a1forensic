@@ -1,4 +1,9 @@
-import { addArticle, deleteArticle, getArticles } from "@/lib/store";
+import {
+  addArticle,
+  deleteArticle,
+  getArticles,
+  updateArticle,
+} from "@/lib/store";
 import {
   isAuthorizedAdmin,
   jsonWithCors,
@@ -46,6 +51,29 @@ export async function POST(request: Request) {
 
     const created = await addArticle(article);
     return jsonWithCors({ ok: true, article: created }, 201);
+  } catch {
+    return jsonWithCors({ error: "Invalid request payload." }, 400);
+  }
+}
+
+export async function PUT(request: Request) {
+  if (!isAuthorizedAdmin(request)) {
+    return jsonWithCors({ error: "Unauthorized" }, 401);
+  }
+  try {
+    const body = (await request.json()) as Partial<BlogArticle> & {
+      id?: string;
+      read_time?: string;
+      drive_id?: string;
+    };
+    if (!body.id) {
+      return jsonWithCors({ error: "id is required." }, 400);
+    }
+    const updated = await updateArticle(body.id, body);
+    if (!updated) {
+      return jsonWithCors({ error: "Article not found." }, 404);
+    }
+    return jsonWithCors({ ok: true, article: updated });
   } catch {
     return jsonWithCors({ error: "Invalid request payload." }, 400);
   }

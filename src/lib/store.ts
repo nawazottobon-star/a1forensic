@@ -366,6 +366,57 @@ export async function addArticle(article: BlogArticle): Promise<BlogArticle> {
   return article;
 }
 
+export async function updateArticle(
+  id: string,
+  patch: Partial<BlogArticle> & {
+    read_time?: string;
+    drive_id?: string;
+  }
+): Promise<BlogArticle | null> {
+  const articles = await getArticles();
+  const existing = articles.find((a) => a.id === id);
+  if (!existing) return null;
+
+  const updated: BlogArticle = {
+    ...existing,
+    title: patch.title ?? existing.title,
+    category: patch.category ?? existing.category,
+    author: patch.author ?? existing.author,
+    date: patch.date ?? existing.date,
+    readTime: patch.read_time ?? patch.readTime ?? existing.readTime,
+    driveId: patch.drive_id ?? patch.driveId ?? existing.driveId,
+    summary: patch.summary ?? existing.summary,
+  };
+
+  if (hasSupabase()) {
+    try {
+      await fetch(
+        supabaseUrl("forensic_articles", `?id=eq.${encodeURIComponent(id)}`),
+        {
+          method: "PATCH",
+          headers: supabaseHeaders(),
+          body: JSON.stringify({
+            title: updated.title,
+            category: updated.category,
+            author: updated.author,
+            date: updated.date,
+            read_time: updated.readTime,
+            drive_id: updated.driveId,
+            summary: updated.summary,
+          }),
+        }
+      );
+    } catch {
+      // Continue to local write
+    }
+  }
+
+  const db = await readLocalDb();
+  db.articles = db.articles.map((a) => (a.id === id ? updated : a));
+  await writeLocalDb(db);
+  return updated;
+}
+
 export async function deleteArticle(id: string): Promise<BlogArticle[]> {
   if (hasSupabase()) {
     try {

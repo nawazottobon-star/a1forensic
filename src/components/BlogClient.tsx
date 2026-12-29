@@ -143,10 +143,11 @@ export function BlogClient({
 
           {visiblePosts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
-              {visiblePosts.map((post) => (
+              {visiblePosts.map((post, idx) => (
                 <article
                   key={post.id}
-                  className="h-full bg-surface border border-border rounded-xl p-lg shadow-sm flex flex-col justify-between gap-lg"
+                  style={{ "--stack-index": idx } as React.CSSProperties}
+                  className="mobile-stack-card h-full bg-surface border border-border rounded-xl p-lg shadow-sm flex flex-col justify-between gap-lg"
                 >
                   <div className="flex flex-col gap-sm">
                     <div className="flex items-center justify-between gap-sm">
@@ -157,10 +158,10 @@ export function BlogClient({
                         {post.date}
                       </span>
                     </div>
-                    <h2 className="font-title text-title-lg text-text-primary">
+                    <h2 className="font-title text-title-lg text-text-primary line-clamp-2">
                       {post.title}
                     </h2>
-                    <p className="font-body text-body-sm text-text-secondary text-pretty">
+                    <p className="font-body text-body-sm text-text-secondary text-pretty line-clamp-3">
                       {post.summary}
                     </p>
                   </div>
@@ -215,8 +216,8 @@ export function BlogClient({
           aria-modal="true"
           aria-labelledby="reader-title"
         >
-          <div className="bg-surface border border-border rounded-xl w-full max-w-5xl flex flex-col overflow-hidden shadow-lg">
-            <div className="px-lg py-md border-b border-border bg-surface-dim flex flex-col md:flex-row md:items-center justify-between gap-md">
+          <div className="bg-surface border border-border rounded-xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden shadow-lg">
+            <div className="px-lg py-md border-b border-border bg-surface-dim flex flex-col md:flex-row md:items-center justify-between gap-md shrink-0">
               <div className="flex flex-col gap-xs">
                 <div className="flex flex-wrap items-center gap-sm">
                   <span className="rounded-full bg-surface text-text-primary border border-border px-3 py-0.5 font-label text-label-sm">
@@ -278,7 +279,7 @@ export function BlogClient({
                   <iframe
                     src={driveUrls.previewUrl}
                     title="Read-only Google Drive PDF viewer"
-                    className="w-full h-[65dvh] md:h-[640px] border-0"
+                    className="w-full h-[55vh] md:h-[62vh] border-0"
                     loading="lazy"
                     allow="autoplay"
                   />

@@ -127,10 +127,10 @@ export function CertificationsClient({
           onClick={() => setActiveCert(null)}
         >
           <div
-            className="w-full max-w-4xl bg-surface border border-border rounded-xl shadow-lg overflow-hidden flex flex-col"
+            className="w-full max-w-3xl max-h-[85vh] bg-surface border border-border rounded-xl shadow-lg overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-lg py-md border-b border-border flex items-center justify-between gap-md">
+            <div className="px-lg py-md border-b border-border flex flex-wrap items-center justify-between gap-md shrink-0">
               <div className="flex flex-col">
                 <h2
                   id="cert-modal-title"
@@ -170,13 +170,13 @@ export function CertificationsClient({
               </div>
             </div>
 
-            <div className="bg-surface-container p-md">
-              <div className="bg-surface border border-border rounded-lg overflow-hidden">
+            <div className="bg-surface-container p-md flex-1 min-h-0 overflow-hidden">
+              <div className="bg-surface border border-border rounded-lg overflow-hidden h-full">
                 {driveUrls ? (
                   <iframe
                     src={driveUrls.previewUrl}
                     title="Read-only Certificate PDF viewer"
-                    className="w-full h-[640px] border-0"
+                    className="w-full h-[55vh] md:h-[62vh] border-0"
                     loading="lazy"
                     allow="autoplay"
                   />

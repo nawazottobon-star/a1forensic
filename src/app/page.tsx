@@ -14,10 +14,10 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 px-xl">
+      <section className="relative overflow-hidden py-7 md:py-16 px-xl">
         <ForensicBackdrop variant="hero" />
-        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
-          <div className="lg:col-span-6 flex flex-col items-start gap-lg">
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg md:gap-xl items-center">
+          <div className="lg:col-span-6 flex flex-col items-start gap-4 md:gap-lg">
             <span className="inline-flex items-center gap-xs rounded-full bg-surface-container text-text-primary border border-border px-3 py-1 font-label text-label-sm">
               Qualified • Objective • Court-Ready
             </span>
@@ -26,19 +26,19 @@ export default async function HomePage() {
               Independent forensic science for legal clarity.
             </h1>
 
-            <p className="font-body text-body-md text-text-secondary max-w-prose text-pretty">
+            <p className="font-body text-[14px] leading-[1.5] md:text-body-md text-text-secondary max-w-prose text-pretty">
               A1 Forensics delivers scientific evidence examination and expert
               witness testimony for lawyers, insurance companies, law
               enforcement, and corporate legal teams.
             </p>
 
-            <div className="w-full flex flex-wrap items-center gap-sm sm:gap-md">
+            <div className="w-full grid grid-cols-2 md:flex md:flex-wrap items-center gap-2 md:gap-md">
               <Link
                 href="/contact"
-                className="flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-lg py-3 font-label text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast"
+                className="whitespace-nowrap inline-flex items-center justify-center gap-1.5 md:gap-sm rounded-full bg-primary text-on-primary px-3 md:px-lg py-2.5 md:py-3 font-label text-[13px] md:text-body-sm font-medium hover:opacity-90 transition-opacity duration-fast"
               >
                 <span
-                  className="material-symbols-outlined text-title-lg"
+                  className="material-symbols-outlined text-base md:text-title-lg"
                   aria-hidden="true"
                 >
                   upload_file
@@ -48,34 +48,34 @@ export default async function HomePage() {
 
               <a
                 href="#services"
-                className="flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-lg py-3 font-label text-body-sm font-medium hover:bg-surface-dim transition-colors duration-fast"
+                className="whitespace-nowrap inline-flex items-center justify-center rounded-full bg-surface-container text-text-primary border border-border px-3 md:px-lg py-2.5 md:py-3 font-label text-[13px] md:text-body-sm font-medium hover:bg-surface-dim transition-colors duration-fast"
               >
                 <span>Explore services</span>
               </a>
             </div>
 
-            <div className="w-full pt-lg border-t border-border grid grid-cols-3 gap-sm md:gap-md">
+            <div className="w-full pt-4 md:pt-lg border-t border-border grid grid-cols-3 gap-sm md:gap-md">
               <div className="flex flex-col gap-xs">
-                <span className="font-headline text-xl md:text-headline-md text-text-primary tabular-nums">
+                <span className="font-headline text-[18px] md:text-headline-md text-text-primary tabular-nums">
                   {services.length}
                 </span>
-                <span className="font-label text-label-sm text-text-secondary">
+                <span className="font-label text-[11px] md:text-label-sm text-text-secondary">
                   Core disciplines
                 </span>
               </div>
               <div className="flex flex-col gap-xs">
-                <span className="font-headline text-xl md:text-headline-md text-text-primary tabular-nums">
+                <span className="font-headline text-[18px] md:text-headline-md text-text-primary tabular-nums">
                   BSA 2023
                 </span>
-                <span className="font-label text-label-sm text-text-secondary">
+                <span className="font-label text-[11px] md:text-label-sm text-text-secondary">
                   Sec. 39 &amp; 63 compliant
                 </span>
               </div>
               <div className="flex flex-col gap-xs">
-                <span className="font-headline text-xl md:text-headline-md text-text-primary tabular-nums">
+                <span className="font-headline text-[18px] md:text-headline-md text-text-primary tabular-nums">
                   48 hrs
                 </span>
-                <span className="font-label text-label-sm text-text-secondary">
+                <span className="font-label text-[11px] md:text-label-sm text-text-secondary">
                   Initial case triage
                 </span>
               </div>

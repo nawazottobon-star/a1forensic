@@ -131,6 +131,14 @@
 @utility gap-lg { gap: 24px; }
 @utility gap-xl { gap: 32px; }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Forensic Service Icon Animations */
 @keyframes qde-stroke-draw {
   0%, 10% {

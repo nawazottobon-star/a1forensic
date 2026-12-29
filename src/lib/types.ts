@@ -24,6 +24,7 @@ export interface SiteSettings {
   email: string;
   phone: string;
   whatsapp: string;
+  whatsappMessage?: string;
   hours: string;
   shortHours: string;
 }
@@ -66,4 +67,5 @@ export interface Certification {
   metaLeftValue: string;
   metaRightLabel: string;
   metaRightValue: string;
+  documentUrl?: string;
 }

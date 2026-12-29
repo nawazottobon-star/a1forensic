@@ -11,6 +11,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   email: "",
   phone: "+91 63023 34735",
   whatsapp: "+91 63023 34735",
+  whatsappMessage:
+    "Hello A1 Forensics, I am reaching out from your official website regarding a forensic examination and case inquiry.",
   hours: "Monday – Saturday, 09:30 – 18:00 IST",
   shortHours: "Mon–Sat, 9:30–18:00",
 };

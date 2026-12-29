@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ForensicBackdrop } from "@/components/ForensicBackdrop";
+import { CertificationsClient } from "@/components/CertificationsClient";
 import { getCertifications } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -36,58 +37,7 @@ export default async function CertificationsPage() {
 
       {/* Certifications Grid */}
       <section className="py-16 px-xl">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
-          {certifications.map((cert, idx) => (
-            <article
-              key={cert.id}
-              style={{ "--stack-index": idx } as React.CSSProperties}
-              className="mobile-stack-card h-full bg-surface border border-border rounded-xl p-lg md:p-xl shadow-sm flex flex-col justify-between gap-lg"
-            >
-              <div className="flex flex-col gap-md">
-                <div className="flex items-center justify-between gap-md">
-                  <div className="w-12 h-12 rounded-lg bg-surface-container border border-border flex items-center justify-center shrink-0">
-                    <span
-                      className="material-symbols-outlined text-headline-sm text-text-primary"
-                      aria-hidden="true"
-                    >
-                      {cert.icon}
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center rounded-full bg-surface-container text-text-primary px-3 py-1 font-label text-label-sm">
-                    {cert.badge}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-xs">
-                  <h2 className="font-headline text-headline-sm text-text-primary">
-                    {cert.title}
-                  </h2>
-                  <p className="font-body text-body-sm text-text-secondary text-pretty">
-                    {cert.description}
-                  </p>
-                </div>
-              </div>
-
-              <div className="border-t border-border-subtle pt-md grid grid-cols-2 gap-md">
-                <div className="flex flex-col gap-xs">
-                  <span className="font-label text-label-sm text-text-secondary">
-                    {cert.metaLeftLabel}
-                  </span>
-                  <span className="font-body text-body-sm font-medium text-text-primary tabular-nums">
-                    {cert.metaLeftValue}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-xs">
-                  <span className="font-label text-label-sm text-text-secondary">
-                    {cert.metaRightLabel}
-                  </span>
-                  <span className="font-body text-body-sm font-medium text-text-primary">
-                    {cert.metaRightValue}
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <CertificationsClient certifications={certifications} />
       </section>
 
       {/* Court & Counsel Verification Band */}

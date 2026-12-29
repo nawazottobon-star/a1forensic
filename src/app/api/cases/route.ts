@@ -1,4 +1,9 @@
-import { addCaseInquiry, getCaseInquiries } from "@/lib/store";
+import {
+  addCaseInquiry,
+  getCaseInquiries,
+  updateCaseInquiryStatus,
+} from "@/lib/store";
+import type { CaseInquiry } from "@/lib/types";
 import { sendCaseInquiryEmail } from "@/lib/mailer";
 import {
   isAuthorizedAdmin,
@@ -54,6 +59,34 @@ export async function POST(request: Request) {
     }
 
     return jsonWithCors({ ok: true, inquiry, emailSent }, 201);
+  } catch {
+    return jsonWithCors({ error: "Invalid request payload." }, 400);
+  }
+}
+
+export async function PATCH(request: Request) {
+  if (!isAuthorizedAdmin(request)) {
+    return jsonWithCors({ error: "Unauthorized" }, 401);
+  }
+  try {
+    const body = (await request.json()) as {
+      id?: string;
+      status?: CaseInquiry["status"];
+    };
+    if (!body.id || !body.status) {
+      return jsonWithCors(
+        { error: "id and status are required." },
+        400
+      );
+    }
+    if (!["new", "in_review", "closed"].includes(body.status)) {
+      return jsonWithCors({ error: "Invalid status value." }, 400);
+    }
+    const updated = await updateCaseInquiryStatus(body.id, body.status);
+    if (!updated) {
+      return jsonWithCors({ error: "Case inquiry not found." }, 404);
+    }
+    return jsonWithCors({ ok: true, inquiry: updated });
   } catch {
     return jsonWithCors({ error: "Invalid request payload." }, 400);
   }

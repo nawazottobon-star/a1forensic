@@ -1,5 +1,6 @@
 import type {
   BlogArticle,
+  Certification,
   ServiceDiscipline,
   SiteSettings,
 } from "./types";
@@ -7,8 +8,9 @@ import type {
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   location: "New Revenue Colony, Anantapur, AP 515001",
   shortLocation: "Anantapur, AP 515001 (Pan-India)",
-  email: "info@a1-forensics.in",
+  email: "",
   phone: "+91 63023 34735",
+  whatsapp: "+91 63023 34735",
   hours: "Monday – Saturday, 09:30 – 18:00 IST",
   shortHours: "Mon–Sat, 9:30–18:00",
 };
@@ -256,5 +258,56 @@ export const DEFAULT_BLOG_POSTS: BlogArticle[] = [
     driveId: "SAMPLE_SEC_39_AUDIT",
     summary:
       "Key methodology and chain-of-custody checkpoints for advocates preparing cross-examination of opposing expert witnesses.",
+  },
+];
+
+export const DEFAULT_CERTIFICATIONS: Certification[] = [
+  {
+    id: "iso-17025",
+    icon: "verified",
+    badge: "Laboratory Competence",
+    title: "ISO/IEC 17025:2017 — Testing & Calibration",
+    description:
+      "International standard governing forensic testing laboratory competence, instrument calibration traceability, and reproducible examination workflows across document, fingerprint, and digital exhibits.",
+    metaLeftLabel: "Certificate No.",
+    metaLeftValue: "ISO-17025-XXXX",
+    metaRightLabel: "Scope",
+    metaRightValue: "QDE, Prints & Digital",
+  },
+  {
+    id: "iso-27037",
+    icon: "shield_lock",
+    badge: "Digital Evidence",
+    title: "ISO/IEC 27037:2012 — Digital Evidence Handling",
+    description:
+      "Standardized guidelines for identification, write-blocked acquisition, cryptographic SHA-256 hashing, and preservation of mobile, computer, and cloud-hosted digital evidence.",
+    metaLeftLabel: "Reference Code",
+    metaLeftValue: "ISO-27037-XXXX",
+    metaRightLabel: "Scope",
+    metaRightValue: "Imaging & Chain of Custody",
+  },
+  {
+    id: "bsa-2023",
+    icon: "gavel",
+    badge: "Statutory Compliance",
+    title: "BSA 2023 — Sec. 39 & Sec. 63(4) Compliance",
+    description:
+      "All expert opinions and electronic record certifications are structured for admissibility under Bharatiya Sakshya Adhiniyam, 2023, including Part A and Part B hash verification schedules.",
+    metaLeftLabel: "Jurisdiction",
+    metaLeftValue: "Pan-India Courts",
+    metaRightLabel: "Scope",
+    metaRightValue: "Expert Witness & Sec. 63(4)",
+  },
+  {
+    id: "iso-9001",
+    icon: "fact_check",
+    badge: "Quality Management",
+    title: "ISO 9001:2015 — Quality Management System",
+    description:
+      "Documented intake logging, tamper-evident exhibit sealing, dual-examiner peer review, and controlled archival of case files from initial submission to courtroom deposition.",
+    metaLeftLabel: "Certificate No.",
+    metaLeftValue: "ISO-9001-XXXX",
+    metaRightLabel: "Scope",
+    metaRightValue: "Peer Review & Archival",
   },
 ];

@@ -23,6 +23,7 @@ export interface SiteSettings {
   shortLocation: string;
   email: string;
   phone: string;
+  whatsapp: string;
   hours: string;
   shortHours: string;
 }
@@ -53,4 +54,16 @@ export interface CaseInquiry {
   summary: string;
   status: "new" | "in_review" | "closed";
   createdAt: string;
+}
+
+export interface Certification {
+  id: string;
+  icon: string;
+  badge: string;
+  title: string;
+  description: string;
+  metaLeftLabel: string;
+  metaLeftValue: string;
+  metaRightLabel: string;
+  metaRightValue: string;
 }

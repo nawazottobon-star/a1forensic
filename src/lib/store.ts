@@ -2,30 +2,36 @@ import { promises as fs } from "fs";
 import path from "path";
 import {
   DEFAULT_BLOG_POSTS,
+  DEFAULT_CERTIFICATIONS,
   DEFAULT_SERVICES,
   DEFAULT_SITE_SETTINGS,
 } from "./defaults";
 import type {
   BlogArticle,
   CaseInquiry,
+  Certification,
   ServiceDiscipline,
   SiteSettings,
 } from "./types";
 
 interface LocalDatabase {
+  lastUpdated?: string;
   settings: SiteSettings;
   services: ServiceDiscipline[];
   articles: BlogArticle[];
   cases: CaseInquiry[];
+  certifications: Certification[];
 }
 
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
 let memoryDb: LocalDatabase = {
+  lastUpdated: new Date(0).toISOString(),
   settings: DEFAULT_SITE_SETTINGS,
   services: DEFAULT_SERVICES,
   articles: DEFAULT_BLOG_POSTS,
   cases: [],
+  certifications: DEFAULT_CERTIFICATIONS,
 };
 
 function hasSupabase(): boolean {
@@ -58,6 +64,7 @@ async function readLocalDb(): Promise<LocalDatabase> {
     const raw = await fs.readFile(DB_PATH, "utf-8");
     const parsed = JSON.parse(raw) as Partial<LocalDatabase>;
     memoryDb = {
+      lastUpdated: parsed.lastUpdated || memoryDb.lastUpdated,
       settings: parsed.settings || DEFAULT_SITE_SETTINGS,
       services:
         Array.isArray(parsed.services) && parsed.services.length > 0
@@ -68,6 +75,10 @@ async function readLocalDb(): Promise<LocalDatabase> {
           ? parsed.articles
           : DEFAULT_BLOG_POSTS,
       cases: Array.isArray(parsed.cases) ? parsed.cases : [],
+      certifications:
+        Array.isArray(parsed.certifications) && parsed.certifications.length > 0
+          ? parsed.certifications
+          : DEFAULT_CERTIFICATIONS,
     };
     return memoryDb;
   } catch {
@@ -76,6 +87,7 @@ async function readLocalDb(): Promise<LocalDatabase> {
 }
 
 async function writeLocalDb(db: LocalDatabase): Promise<void> {
+  db.lastUpdated = new Date().toISOString();
   memoryDb = db;
   try {
     await fs.mkdir(path.dirname(DB_PATH), { recursive: true });
@@ -287,4 +299,116 @@ export async function addCaseInquiry(
   db.cases = [newCase, ...db.cases];
   await writeLocalDb(db);
   return newCase;
+}
+
+export async function getDataVersion(): Promise<string> {
+  const db = await readLocalDb();
+  return db.lastUpdated || "0";
+}
+
+export async function getCaseInquiryById(
+  id: string
+): Promise<CaseInquiry | null> {
+  const cases = await getCaseInquiries();
+  return cases.find((c) => c.id === id) || null;
+}
+
+export async function updateCaseInquiryStatus(
+  id: string,
+  status: CaseInquiry["status"]
+): Promise<CaseInquiry | null> {
+  if (hasSupabase()) {
+    try {
+      await fetch(
+        supabaseUrl("case_inquiries", `?id=eq.${encodeURIComponent(id)}`),
+        {
+          method: "PATCH",
+          headers: supabaseHeaders(),
+          body: JSON.stringify({ status }),
+        }
+      );
+    } catch {
+      // Continue to local write
+    }
+  }
+
+  const db = await readLocalDb();
+  let updated: CaseInquiry | null = null;
+  db.cases = db.cases.map((c) => {
+    if (c.id === id) {
+      updated = { ...c, status };
+      return updated;
+    }
+    return c;
+  });
+  if (updated) {
+    await writeLocalDb(db);
+  }
+  return updated;
+}
+
+export async function getCertifications(): Promise<Certification[]> {
+  if (hasSupabase()) {
+    try {
+      const res = await fetch(
+        supabaseUrl("certifications", "?select=*&order=id.asc"),
+        {
+          headers: supabaseHeaders(),
+          cache: "no-store",
+        }
+      );
+      if (res.ok) {
+        const rows = (await res.json()) as Certification[];
+        if (rows.length > 0) return rows;
+      }
+    } catch {
+      // Fallback to local/default
+    }
+  }
+  const db = await readLocalDb();
+  return db.certifications;
+}
+
+export async function addCertification(
+  cert: Certification
+): Promise<Certification> {
+  if (hasSupabase()) {
+    try {
+      await fetch(supabaseUrl("certifications"), {
+        method: "POST",
+        headers: supabaseHeaders(),
+        body: JSON.stringify(cert),
+      });
+    } catch {
+      // Continue to local write
+    }
+  }
+
+  const db = await readLocalDb();
+  db.certifications = [...db.certifications, cert];
+  await writeLocalDb(db);
+  return cert;
+}
+
+export async function deleteCertification(
+  id: string
+): Promise<Certification[]> {
+  if (hasSupabase()) {
+    try {
+      await fetch(
+        supabaseUrl("certifications", `?id=eq.${encodeURIComponent(id)}`),
+        {
+          method: "DELETE",
+          headers: supabaseHeaders(),
+        }
+      );
+    } catch {
+      // Continue to local write
+    }
+  }
+
+  const db = await readLocalDb();
+  db.certifications = db.certifications.filter((c) => c.id !== id);
+  await writeLocalDb(db);
+  return db.certifications;
 }

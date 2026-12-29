@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileBottomCta } from "@/components/MobileBottomCta";
+import { LiveSync } from "@/components/LiveSync";
 import { getSiteSettings } from "@/lib/store";
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="bg-background text-text-primary font-body min-h-screen flex flex-col">
+        <LiveSync />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer settings={settings} />

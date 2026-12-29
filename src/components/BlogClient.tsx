@@ -12,6 +12,22 @@ const CATEGORIES = [
   "Legal Standards",
 ] as const;
 
+function getDriveUrls(driveId: string): { viewUrl: string; previewUrl: string } {
+  const trimmed = driveId.trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    const match = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+    const previewUrl = match
+      ? `https://drive.google.com/file/d/${encodeURIComponent(match[1])}/preview`
+      : trimmed;
+    return { viewUrl: trimmed, previewUrl };
+  }
+  const encoded = encodeURIComponent(trimmed);
+  return {
+    viewUrl: `https://drive.google.com/file/d/${encoded}/view?usp=sharing`,
+    previewUrl: `https://drive.google.com/file/d/${encoded}/preview`,
+  };
+}
+
 export function BlogClient({
   initialPosts,
 }: {
@@ -57,6 +73,7 @@ export function BlogClient({
   }, [posts, activeFilter, searchQuery]);
 
   const isSample = activePost?.driveId.startsWith("SAMPLE_");
+  const driveUrls = activePost ? getDriveUrls(activePost.driveId) : null;
 
   return (
     <>
@@ -229,13 +246,7 @@ export function BlogClient({
 
               <div className="flex items-center gap-sm shrink-0">
                 <a
-                  href={
-                    isSample
-                      ? "#"
-                      : `https://drive.google.com/file/d/${encodeURIComponent(
-                          activePost.driveId
-                        )}/view?usp=sharing`
-                  }
+                  href={isSample || !driveUrls ? "#" : driveUrls.viewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-disabled={isSample ? "true" : undefined}
@@ -263,11 +274,9 @@ export function BlogClient({
 
             <div className="bg-surface-container p-md">
               <div className="bg-surface border border-border rounded-lg overflow-hidden">
-                {!isSample ? (
+                {!isSample && driveUrls ? (
                   <iframe
-                    src={`https://drive.google.com/file/d/${encodeURIComponent(
-                      activePost.driveId
-                    )}/preview`}
+                    src={driveUrls.previewUrl}
                     title="Read-only Google Drive PDF viewer"
                     className="w-full h-[65dvh] md:h-[640px] border-0"
                     loading="lazy"

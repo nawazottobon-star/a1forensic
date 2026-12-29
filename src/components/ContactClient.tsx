@@ -218,7 +218,7 @@ export function ContactClient({
 
               <div className="pt-sm border-t border-border-subtle">
                 <a
-                  href={`https://wa.me/916302334735?text=${encodeURIComponent(
+                  href={`https://wa.me/${(settings.whatsapp || settings.phone).replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
                     "Hello A1 Forensics, I am reaching out from your official website regarding a forensic examination and case inquiry."
                   )}`}
                   target="_blank"

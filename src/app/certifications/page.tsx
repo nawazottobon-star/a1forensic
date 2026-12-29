@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ForensicBackdrop } from "@/components/ForensicBackdrop";
+import { getCertifications } from "@/lib/store";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Company Certifications & Standards — A1 Forensics",
@@ -8,54 +11,9 @@ export const metadata: Metadata = {
     "A1 Forensics operates under documented laboratory quality systems, chain-of-custody protocols, and statutory evidence standards so every technical report withstands judicial scrutiny across India.",
 };
 
-const CERTIFICATIONS = [
-  {
-    icon: "verified",
-    badge: "Laboratory Competence",
-    title: "ISO/IEC 17025:2017 — Testing & Calibration",
-    description:
-      "International standard governing forensic testing laboratory competence, instrument calibration traceability, and reproducible examination workflows across document, fingerprint, and digital exhibits.",
-    metaLeftLabel: "Certificate No.",
-    metaLeftValue: "ISO-17025-XXXX",
-    metaRightLabel: "Scope",
-    metaRightValue: "QDE, Prints & Digital",
-  },
-  {
-    icon: "shield_lock",
-    badge: "Digital Evidence",
-    title: "ISO/IEC 27037:2012 — Digital Evidence Handling",
-    description:
-      "Standardized guidelines for identification, write-blocked acquisition, cryptographic SHA-256 hashing, and preservation of mobile, computer, and cloud-hosted digital evidence.",
-    metaLeftLabel: "Reference Code",
-    metaLeftValue: "ISO-27037-XXXX",
-    metaRightLabel: "Scope",
-    metaRightValue: "Imaging & Chain of Custody",
-  },
-  {
-    icon: "gavel",
-    badge: "Statutory Compliance",
-    title: "BSA 2023 — Sec. 39 & Sec. 63(4) Compliance",
-    description:
-      "All expert opinions and electronic record certifications are structured for admissibility under Bharatiya Sakshya Adhiniyam, 2023, including Part A and Part B hash verification schedules.",
-    metaLeftLabel: "Jurisdiction",
-    metaLeftValue: "Pan-India Courts",
-    metaRightLabel: "Scope",
-    metaRightValue: "Expert Witness & Sec. 63(4)",
-  },
-  {
-    icon: "fact_check",
-    badge: "Quality Management",
-    title: "ISO 9001:2015 — Quality Management System",
-    description:
-      "Documented intake logging, tamper-evident exhibit sealing, dual-examiner peer review, and controlled archival of case files from initial submission to courtroom deposition.",
-    metaLeftLabel: "Certificate No.",
-    metaLeftValue: "ISO-9001-XXXX",
-    metaRightLabel: "Scope",
-    metaRightValue: "Peer Review & Archival",
-  },
-];
+export default async function CertificationsPage() {
+  const certifications = await getCertifications();
 
-export default function CertificationsPage() {
   return (
     <>
       {/* Page Header */}
@@ -79,9 +37,9 @@ export default function CertificationsPage() {
       {/* Certifications Grid */}
       <section className="py-16 px-xl">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch">
-          {CERTIFICATIONS.map((cert, idx) => (
+          {certifications.map((cert, idx) => (
             <article
-              key={cert.title}
+              key={cert.id}
               style={{ "--stack-index": idx } as React.CSSProperties}
               className="mobile-stack-card h-full bg-surface border border-border rounded-xl p-lg md:p-xl shadow-sm flex flex-col justify-between gap-lg"
             >

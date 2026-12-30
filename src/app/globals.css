@@ -139,6 +139,25 @@
   scrollbar-width: none;
 }
 
+/* Hybrid justified + hyphenated paragraph alignment:
+   - Mobile (< 768px): left-aligned with balanced wrapping (no awkward gaps on narrow screens).
+   - Desktop (>= 768px): clean straight right edge using inter-word justification + auto hyphenation. */
+.prose-justify {
+  text-align: left;
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  .prose-justify {
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 2;
+  }
+}
+
 /* Forensic Service Icon Animations */
 @keyframes qde-stroke-draw {
   0%, 10% {

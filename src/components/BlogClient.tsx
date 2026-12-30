@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { BlogArticle } from "@/lib/types";
 import { ForensicBackdrop } from "@/components/ForensicBackdrop";
+import { BreakableText } from "@/components/BreakableText";
 
 const CATEGORIES = [
   "All",
@@ -87,7 +88,7 @@ export function BlogClient({
           <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
             Research &amp; Legal Briefings
           </h1>
-          <p className="font-body text-body-md text-text-secondary max-w-2xl text-pretty">
+          <p className="font-body text-body-md text-text-secondary max-w-2xl prose-justify">
             Practical guides on BSA 2023 evidence standards, questioned
             document examination, fingerprint verification, and digital chain of
             custody—hosted as read-only PDFs via Google Drive.
@@ -161,8 +162,8 @@ export function BlogClient({
                     <h2 className="font-title text-title-lg text-text-primary line-clamp-2">
                       {post.title}
                     </h2>
-                    <p className="font-body text-body-sm text-text-secondary text-pretty line-clamp-3">
-                      {post.summary}
+                    <p className="font-body text-body-sm text-text-secondary prose-justify line-clamp-3">
+                      <BreakableText text={post.summary} />
                     </p>
                   </div>
                   <div className="flex items-center justify-between gap-md pt-md border-t border-border-subtle">

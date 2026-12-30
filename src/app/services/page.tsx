@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getServices } from "@/lib/store";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ForensicBackdrop } from "@/components/ForensicBackdrop";
+import { BreakableText } from "@/components/BreakableText";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,7 @@ export default async function ServicesPage() {
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
               Forensic Examination Services
             </h1>
-            <p className="font-body text-body-md text-text-secondary text-pretty">
+            <p className="font-body text-body-md text-text-secondary prose-justify">
               Objective laboratory analysis, documented chain-of-custody, and
               court-ready expert opinions aligned with BSA 2023 and ISO/IEC
               27037.
@@ -126,11 +127,11 @@ export default async function ServicesPage() {
                       style={{ "--stack-index": itemIdx } as React.CSSProperties}
                       className={`mobile-stack-card ${colSpanClass} h-full bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm`}
                     >
-                      <h3 className="font-title text-title-lg text-text-primary">
-                        {item.title}
+                      <h3 className="font-title text-title-lg text-text-primary text-balance">
+                        <BreakableText text={item.title} />
                       </h3>
-                      <p className="font-body text-body-sm text-text-secondary text-pretty">
-                        {item.description}
+                      <p className="font-body text-body-sm text-text-secondary prose-justify">
+                        <BreakableText text={item.description} />
                       </p>
                     </div>
                   );

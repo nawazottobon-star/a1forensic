@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Certification } from "@/lib/types";
+import { BreakableText } from "@/components/BreakableText";
 
 function getDriveUrls(urlOrId: string): { viewUrl: string; previewUrl: string } {
   const trimmed = urlOrId.trim();
@@ -75,8 +76,8 @@ export function CertificationsClient({
                 {cert.title}
               </h2>
 
-              <p className="font-body text-body-sm text-text-secondary text-pretty">
-                {cert.description}
+              <p className="font-body text-body-sm text-text-secondary prose-justify">
+                <BreakableText text={cert.description} />
               </p>
             </div>
 

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getServices, getSiteSettings } from "@/lib/store";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ForensicBackdrop } from "@/components/ForensicBackdrop";
+import { BreakableText } from "@/components/BreakableText";
 
 export const dynamic = "force-dynamic";
 
@@ -186,11 +187,15 @@ export default async function HomePage() {
                     >
                       {previewItems.map((item) => (
                         <li key={item.id} className="flex flex-col gap-xs">
-                          <span className="font-label text-body-sm font-medium text-text-primary">
-                            {item.homeTitle || item.title}
+                          <span className="font-label text-body-sm font-medium text-text-primary text-balance">
+                            <BreakableText
+                              text={item.homeTitle || item.title}
+                            />
                           </span>
-                          <span className="font-body text-body-sm text-text-secondary">
-                            {item.homeDescription || item.description}
+                          <span className="font-body text-body-sm text-text-secondary prose-justify">
+                            <BreakableText
+                              text={item.homeDescription || item.description}
+                            />
                           </span>
                         </li>
                       ))}
@@ -245,7 +250,7 @@ export default async function HomePage() {
               <h2 className="font-headline text-headline-lg text-text-primary">
                 Built for judicial scrutiny
               </h2>
-              <p className="font-body text-body-md text-text-secondary max-w-prose">
+              <p className="font-body text-body-md text-text-secondary max-w-prose prose-justify">
                 Every examination follows documented laboratory procedures so
                 your evidence remains defensible from intake to testimony.
               </p>
@@ -265,7 +270,7 @@ export default async function HomePage() {
                   <h3 className="font-title text-title-lg text-text-primary">
                     Strict Chain of Custody
                   </h3>
-                  <p className="font-body text-body-sm text-text-secondary">
+                  <p className="font-body text-body-sm text-text-secondary prose-justify">
                     Tamper-evident sealing, timestamped intake logs, and
                     restricted laboratory access for every exhibit.
                   </p>
@@ -285,7 +290,7 @@ export default async function HomePage() {
                   <h3 className="font-title text-title-lg text-text-primary">
                     Dual-Examiner Peer Review
                   </h3>
-                  <p className="font-body text-body-sm text-text-secondary">
+                  <p className="font-body text-body-sm text-text-secondary prose-justify">
                     Findings are independently verified by a second senior
                     specialist prior to issuing any court report.
                   </p>
@@ -305,7 +310,7 @@ export default async function HomePage() {
                   <h3 className="font-title text-title-lg text-text-primary">
                     Clear, Objective Reporting
                   </h3>
-                  <p className="font-body text-body-sm text-text-secondary">
+                  <p className="font-body text-body-sm text-text-secondary prose-justify">
                     Structured visual exhibits and plain-language conclusions
                     formatted for courts and arbitration panels.
                   </p>
